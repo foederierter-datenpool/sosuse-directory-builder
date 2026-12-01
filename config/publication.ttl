@@ -8,6 +8,7 @@
 @prefix theme:  <http://publications.europa.eu/resource/authority/data-theme/> .
 @prefix freq:   <http://publications.europa.eu/resource/authority/frequency/> .
 @prefix pgl:    <http://dcat-ap.de/def/politicalGeocoding/Level/> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
 
 # DCAT-AP.de 3.0 metadata for publishing this directory. Generated from
 # federation.ttl as a first draft — hand-edited from here on, nothing
@@ -21,18 +22,21 @@
 :federation a dcat:Catalog ;
     dct:title       "Federated directory of social support services in Germany" ;
     dct:description "TODO: what this directory federates, for whom" ;
-    dct:publisher   :publisher ;
+    dct:publisher   <https://civic-data.de/#organization> ;
     dct:language    <http://publications.europa.eu/resource/authority/language/DEU> ;
     dcat:themeTaxonomy <http://publications.europa.eu/resource/authority/data-theme> .
 
-:publisher a foaf:Agent ;
-    foaf:name "TODO: the organisation publishing this directory" .
+# The Civic Data Lab, under the same IRI as in its other datasets (e.g. the
+# Förderdatenbank on fdb.cdl.correlaid.org), so catalogues merging both see one agent.
+<https://civic-data.de/#organization> a foaf:Agent ;
+    foaf:name "Civic Data Lab"@de ;
+    owl:sameAs <http://www.wikidata.org/entity/Q136186131> .
     # For delivery to GovData, add the contributor ID they assign:
     # dcatde:contributorID <http://dcat-ap.de/def/contributors/yourorganisation> .
 
 :contact a vcard:Kind ;
-    vcard:fn "TODO: who to contact about this data" ;
-    vcard:hasEmail <mailto:TODO@example.org> .
+    vcard:fn "Civic Data Lab"@de ;
+    vcard:hasEmail <mailto:mail@civic-data.de> .
 
 # One dcat:Dataset per :TargetSchema, hung off the schema IRI federation.ttl
 # declares. The publish step derives each one's distribution, landing page,
@@ -45,7 +49,7 @@
 :traegerDataset a dcat:Dataset ;
     dct:title       "Träger"@de ;
     dct:description "TODO: what is in this dataset, and what a consumer can do with it" ;
-    dct:publisher   :publisher ;
+    dct:publisher   <https://civic-data.de/#organization> ;
     dcat:contactPoint :contact ;
     # From the EU data theme authority: http://publications.europa.eu/resource/authority/data-theme
     dcat:theme      theme:GOVE ;
@@ -60,7 +64,7 @@
 :einrichtungDataset a dcat:Dataset ;
     dct:title       "Einrichtung"@de ;
     dct:description "TODO: what is in this dataset, and what a consumer can do with it" ;
-    dct:publisher   :publisher ;
+    dct:publisher   <https://civic-data.de/#organization> ;
     dcat:contactPoint :contact ;
     # From the EU data theme authority: http://publications.europa.eu/resource/authority/data-theme
     dcat:theme      theme:GOVE ;
@@ -75,7 +79,7 @@
 :angebotDataset a dcat:Dataset ;
     dct:title       "Angebot"@de ;
     dct:description "TODO: what is in this dataset, and what a consumer can do with it" ;
-    dct:publisher   :publisher ;
+    dct:publisher   <https://civic-data.de/#organization> ;
     dcat:contactPoint :contact ;
     # From the EU data theme authority: http://publications.europa.eu/resource/authority/data-theme
     dcat:theme      theme:GOVE ;
@@ -90,7 +94,7 @@
 :adresseDataset a dcat:Dataset ;
     dct:title       "Adresse"@de ;
     dct:description "TODO: what is in this dataset, and what a consumer can do with it" ;
-    dct:publisher   :publisher ;
+    dct:publisher   <https://civic-data.de/#organization> ;
     dcat:contactPoint :contact ;
     # From the EU data theme authority: http://publications.europa.eu/resource/authority/data-theme
     dcat:theme      theme:GOVE ;
