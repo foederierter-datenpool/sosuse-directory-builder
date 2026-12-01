@@ -109,10 +109,9 @@
 # Stamped onto the distribution the publish step derives (its accessURL is
 # directory.ttl under :federation :baseUrl, which the webapp serves verbatim).
 :distributionDefaults a :DistributionTemplate ;
-    # "Andere geschlossene Lizenz" — a placeholder that grants nothing. Replace
-    # it with the licence you publish under: http://dcat-ap.de/def/licenses/
-    dct:license <http://dcat-ap.de/def/licenses/other-closed> ;
-    # Required for attribution licences (dl-by-de, cc-by): who to credit, and
-    # for what. Name the upstream sources as well as this directory.
-    dcatde:licenseAttributionByText "TODO: attribution for the sources and this directory" ;
+    # Datenlizenz Deutschland – Namensnennung – Version 2.0.
+    dct:license <http://dcat-ap.de/def/licenses/dl-by-de/2.0> ;
+    # Required by dl-by-de: who to credit. Names every upstream source in
+    # federation.ttl as well as this directory.
+    dcatde:licenseAttributionByText "Civic Data Lab: Föderiertes Verzeichnis sozialer Hilfsangebote, auf Grundlage von Daten von Caritas, Sozialplattform, Deutsche Hauptstelle für Suchtfragen (DHS), Arbeiterwohlfahrt (AWO) und Statistisches Bundesamt (Destatis)"@de ;
     dcatap:availability <http://publications.europa.eu/resource/authority/planned-availability/EXPERIMENTAL> .
