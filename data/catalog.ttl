@@ -10,6 +10,7 @@
 @prefix theme: <http://publications.europa.eu/resource/authority/data-theme/>.
 @prefix freq: <http://publications.europa.eu/resource/authority/frequency/>.
 @prefix : <https://foederierter-datenpool.github.io/sosuse-directory-builder/#>.
+@prefix adms: <http://www.w3.org/ns/adms#>.
 @prefix owl: <http://www.w3.org/2002/07/owl#>.
 
 <https://civic-data.de/#organization> a foaf:Agent;
@@ -53,7 +54,7 @@
     dct:publisher <https://civic-data.de/#organization>;
     dct:language <http://publications.europa.eu/resource/authority/language/DEU>;
     dcat:themeTaxonomy <http://publications.europa.eu/resource/authority/data-theme>;
-    dct:modified "2026-12-01T19:13:36.440Z"^^xsd:dateTime;
+    dct:modified "2026-12-01T19:24:28.541Z"^^xsd:dateTime;
     dcat:dataset :traegerDataset, :einrichtungDataset, :angebotDataset, :adresseDataset.
 :contact a vcard:Kind;
     vcard:fn "Civic Data Lab"@de;
@@ -94,5 +95,6 @@
     dcatap:availability <http://publications.europa.eu/resource/authority/planned-availability/EXPERIMENTAL>;
     dct:license <http://dcat-ap.de/def/licenses/dl-by-de/2.0>;
     dcatde:licenseAttributionByText "Civic Data Lab: Föderiertes Verzeichnis sozialer Hilfsangebote, auf Grundlage von Daten von Caritas, Sozialplattform, Deutsche Hauptstelle für Suchtfragen (DHS), Arbeiterwohlfahrt (AWO) und Statistisches Bundesamt (Destatis)"@de;
+    adms:status <http://publications.europa.eu/resource/authority/distribution-status/DEVELOP>;
     dcat:accessURL <https://foederierter-datenpool.github.io/sosuse-directory-builder/data/directory.ttl>;
     dcat:mediaType <https://www.iana.org/assignments/media-types/text/turtle>.
