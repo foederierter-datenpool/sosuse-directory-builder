@@ -10,11 +10,15 @@
 @prefix theme: <http://publications.europa.eu/resource/authority/data-theme/>.
 @prefix freq: <http://publications.europa.eu/resource/authority/frequency/>.
 @prefix : <https://foederierter-datenpool.github.io/sosuse-directory-builder/#>.
+@prefix owl: <http://www.w3.org/2002/07/owl#>.
 
+<https://civic-data.de/#organization> a foaf:Agent;
+    foaf:name "Civic Data Lab"@de;
+    owl:sameAs <http://www.wikidata.org/entity/Q136186131>.
 :adresseDataset a dcat:Dataset;
     dct:title "Adresse"@de;
     dct:description "TODO: what is in this dataset, and what a consumer can do with it";
-    dct:publisher :publisher;
+    dct:publisher <https://civic-data.de/#organization>;
     dcat:contactPoint :contact;
     dcat:theme theme:GOVE;
     dcat:keyword "TODO: keyword";
@@ -30,7 +34,7 @@
 :angebotDataset a dcat:Dataset;
     dct:title "Angebot"@de;
     dct:description "TODO: what is in this dataset, and what a consumer can do with it";
-    dct:publisher :publisher;
+    dct:publisher <https://civic-data.de/#organization>;
     dcat:contactPoint :contact;
     dcat:theme theme:GOVE;
     dcat:keyword "TODO: keyword";
@@ -46,18 +50,18 @@
 :catalog a dcat:Catalog;
     dct:title "Federated directory of social support services in Germany";
     dct:description "TODO: what this directory federates, for whom";
-    dct:publisher :publisher;
+    dct:publisher <https://civic-data.de/#organization>;
     dct:language <http://publications.europa.eu/resource/authority/language/DEU>;
     dcat:themeTaxonomy <http://publications.europa.eu/resource/authority/data-theme>;
-    dct:modified "2026-10-22T16:54:18.299Z"^^xsd:dateTime;
+    dct:modified "2026-12-01T19:10:32.297Z"^^xsd:dateTime;
     dcat:dataset :traegerDataset, :einrichtungDataset, :angebotDataset, :adresseDataset.
 :contact a vcard:Kind;
-    vcard:fn "TODO: who to contact about this data";
-    vcard:hasEmail <mailto:TODO@example.org>.
+    vcard:fn "Civic Data Lab"@de;
+    vcard:hasEmail <mailto:mail@civic-data.de>.
 :einrichtungDataset a dcat:Dataset;
     dct:title "Einrichtung"@de;
     dct:description "TODO: what is in this dataset, and what a consumer can do with it";
-    dct:publisher :publisher;
+    dct:publisher <https://civic-data.de/#organization>;
     dcat:contactPoint :contact;
     dcat:theme theme:GOVE;
     dcat:keyword "TODO: keyword";
@@ -70,12 +74,10 @@
     dct:provenance :einrichtungDataset-provenance.
 :einrichtungDataset-provenance a dct:ProvenanceStatement;
     rdfs:label "Merged from Caritas, Sozialplattform, Deutsche Hauptstelle für Suchtfragen (DHS), Arbeiterwohlfahrt (AWO), Schuldnerberatung (Destatis) by this directory's pipeline."@en.
-:publisher a foaf:Agent;
-    foaf:name "TODO: the organisation publishing this directory".
 :traegerDataset a dcat:Dataset;
     dct:title "Träger"@de;
     dct:description "TODO: what is in this dataset, and what a consumer can do with it";
-    dct:publisher :publisher;
+    dct:publisher <https://civic-data.de/#organization>;
     dcat:contactPoint :contact;
     dcat:theme theme:GOVE;
     dcat:keyword "TODO: keyword";
@@ -90,7 +92,7 @@
     rdfs:label "Merged from Arbeiterwohlfahrt (AWO) by this directory's pipeline."@en.
 <https://foederierter-datenpool.github.io/sosuse-directory-builder/data/directory.ttl> a dcat:Distribution;
     dcatap:availability <http://publications.europa.eu/resource/authority/planned-availability/EXPERIMENTAL>;
-    dct:license <http://dcat-ap.de/def/licenses/other-closed>;
-    dcatde:licenseAttributionByText "TODO: attribution for the sources and this directory";
+    dct:license <http://dcat-ap.de/def/licenses/dl-by-de/2.0>;
+    dcatde:licenseAttributionByText "Civic Data Lab: Föderiertes Verzeichnis sozialer Hilfsangebote, auf Grundlage von Daten von Caritas, Sozialplattform, Deutsche Hauptstelle für Suchtfragen (DHS), Arbeiterwohlfahrt (AWO) und Statistisches Bundesamt (Destatis)"@de;
     dcat:accessURL <https://foederierter-datenpool.github.io/sosuse-directory-builder/data/directory.ttl>;
     dcat:mediaType <https://www.iana.org/assignments/media-types/text/turtle>.
