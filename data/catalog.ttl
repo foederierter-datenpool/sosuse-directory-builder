@@ -17,8 +17,8 @@
     foaf:name "Civic Data Lab"@de;
     owl:sameAs <http://www.wikidata.org/entity/Q136186131>.
 :adresseDataset a dcat:Dataset;
-    dct:title "Adresse"@de;
-    dct:description "Anschriften mit Straße, Postleitzahl, Ort, Land und Geokoordinaten, auf die Träger und Einrichtungen verweisen. Gleiche Anschriften aus verschiedenen Quellen sind zu einer Adresse zusammengeführt. Für Karten und räumliche Auswertungen, etwa Angebote je Region."@de;
+    dct:title "Soziale Hilfsangebote: Adressen"@de, "Social support services: addresses"@en;
+    dct:description "Anschriften mit Straße, Postleitzahl, Ort, Land und Geokoordinaten, auf die Träger und Einrichtungen verweisen. Gleiche Anschriften aus verschiedenen Quellen sind zu einer Adresse zusammengeführt. Für Karten und räumliche Auswertungen, etwa Angebote je Region."@de, "Addresses with street, postcode, town, country and coordinates, referenced by providers and facilities. Identical addresses from different sources are merged into one. For maps and spatial analysis, such as services per region."@en;
     dct:publisher <https://civic-data.de/#organization>;
     dcat:contactPoint :contact;
     dcat:theme theme:GOVE;
@@ -33,8 +33,8 @@
 :adresseDataset-provenance a dct:ProvenanceStatement;
     rdfs:label "Merged from Caritas, Sozialplattform, Deutsche Hauptstelle für Suchtfragen (DHS), Arbeiterwohlfahrt (AWO), Schuldnerberatung (Destatis) by this directory's pipeline."@en.
 :angebotDataset a dcat:Dataset;
-    dct:title "Angebot"@de;
-    dct:description "Einzelne Hilfs- und Beratungsangebote: Bezeichnung, Kategorie und BAGFW-Code, Zielgruppe, Einzugsgebiet, Sprachen, ob das Angebot kostenlos ist, Öffnungszeiten und die anbietende Stelle. Für die Suche nach einer bestimmten Art von Hilfe, etwa Sucht- oder Schuldnerberatung."@de;
+    dct:title "Soziale Hilfsangebote: Angebote"@de, "Social support services: services"@en;
+    dct:description "Einzelne Hilfs- und Beratungsangebote: Bezeichnung, Kategorie und BAGFW-Code, Zielgruppe, Einzugsgebiet, Sprachen, ob das Angebot kostenlos ist, Öffnungszeiten und die anbietende Stelle. Für die Suche nach einer bestimmten Art von Hilfe, etwa Sucht- oder Schuldnerberatung."@de, "Individual support and counselling services: name, category and BAGFW code, target group, catchment area, languages, whether the service is free of charge, opening hours and the offering facility. For finding a specific kind of help, such as addiction or debt counselling."@en;
     dct:publisher <https://civic-data.de/#organization>;
     dcat:contactPoint :contact;
     dcat:theme theme:GOVE;
@@ -49,19 +49,20 @@
 :angebotDataset-provenance a dct:ProvenanceStatement;
     rdfs:label "Merged from Sozialplattform, Arbeiterwohlfahrt (AWO) by this directory's pipeline."@en.
 :catalog a dcat:Catalog;
-    dct:title "Federated directory of social support services in Germany";
-    dct:description "Föderiertes Verzeichnis sozialer Hilfs- und Beratungsangebote in Deutschland. Führt die Verzeichnisse von Caritas, Sozialplattform, Deutscher Hauptstelle für Suchtfragen (DHS) und Arbeiterwohlfahrt (AWO) sowie die Adressliste der Schuldnerberatungsstellen des Statistischen Bundesamts zusammen, gleicht Dubletten zwischen den Quellen ab und veröffentlicht das Ergebnis in vier verknüpften Datensätzen: Träger, Einrichtungen, Angebote und Adressen. Für Beratungsportale, Kommunen, Sozialplanung und Forschung, die einen gemeinsamen, maschinenlesbaren Überblick über Hilfsangebote brauchen."@de;
+    dct:title "Föderiertes Verzeichnis sozialer Hilfsangebote in Deutschland"@de, "Federated directory of social support services in Germany"@en;
+    foaf:homepage <https://foederierter-datenpool.github.io/sosuse-directory-builder/>;
+    dct:description "Föderiertes Verzeichnis sozialer Hilfs- und Beratungsangebote in Deutschland. Führt die Verzeichnisse von Caritas, Sozialplattform, Deutscher Hauptstelle für Suchtfragen (DHS) und Arbeiterwohlfahrt (AWO) sowie die Adressliste der Schuldnerberatungsstellen des Statistischen Bundesamts zusammen, gleicht Dubletten zwischen den Quellen ab und veröffentlicht das Ergebnis in vier verknüpften Datensätzen: Träger, Einrichtungen, Angebote und Adressen. Für Beratungsportale, Kommunen, Sozialplanung und Forschung, die einen gemeinsamen, maschinenlesbaren Überblick über Hilfsangebote brauchen."@de, "Federated directory of social support and counselling services in Germany. Combines the directories of Caritas, Sozialplattform, the German Centre for Addiction Issues (DHS) and Arbeiterwohlfahrt (AWO) with the Federal Statistical Office's list of debt counselling centres, matches duplicates across sources and publishes the result as four linked datasets: providers, facilities, services and addresses. For counselling portals, municipalities, social planning and research that need a shared, machine-readable overview of support services."@en;
     dct:publisher <https://civic-data.de/#organization>;
     dct:language <http://publications.europa.eu/resource/authority/language/DEU>;
     dcat:themeTaxonomy <http://publications.europa.eu/resource/authority/data-theme>;
-    dct:modified "2026-12-01T19:24:28.541Z"^^xsd:dateTime;
+    dct:modified "2026-12-01T20:44:09.231Z"^^xsd:dateTime;
     dcat:dataset :traegerDataset, :einrichtungDataset, :angebotDataset, :adresseDataset.
 :contact a vcard:Kind;
     vcard:fn "Civic Data Lab"@de;
     vcard:hasEmail <mailto:mail@civic-data.de>.
 :einrichtungDataset a dcat:Dataset;
-    dct:title "Einrichtung"@de;
-    dct:description "Beratungsstellen und andere Einrichtungen sozialer Hilfe: Name, Beschreibung, Einzugsgebiet, Kontaktdaten, Öffnungszeiten, Zielgruppen, Angaben zur Barrierefreiheit, Kategorie, angebotene Leistungen, Träger und Anschrift. Kern des Verzeichnisses, etwa für die Suche nach Hilfe in der Nähe."@de;
+    dct:title "Soziale Hilfsangebote: Einrichtungen"@de, "Social support services: facilities"@en;
+    dct:description "Beratungsstellen und andere Einrichtungen sozialer Hilfe: Name, Beschreibung, Einzugsgebiet, Kontaktdaten, Öffnungszeiten, Zielgruppen, Angaben zur Barrierefreiheit, Kategorie, angebotene Leistungen, Träger und Anschrift. Kern des Verzeichnisses, etwa für die Suche nach Hilfe in der Nähe."@de, "Counselling centres and other social support facilities: name, description, catchment area, contact details, opening hours, target groups, accessibility information, category, services offered, provider and address. The core of the directory, for example to find help nearby."@en;
     dct:publisher <https://civic-data.de/#organization>;
     dcat:contactPoint :contact;
     dcat:theme theme:GOVE;
@@ -76,8 +77,8 @@
 :einrichtungDataset-provenance a dct:ProvenanceStatement;
     rdfs:label "Merged from Caritas, Sozialplattform, Deutsche Hauptstelle für Suchtfragen (DHS), Arbeiterwohlfahrt (AWO), Schuldnerberatung (Destatis) by this directory's pipeline."@en.
 :traegerDataset a dcat:Dataset;
-    dct:title "Träger"@de;
-    dct:description "Trägerorganisationen sozialer Einrichtungen, etwa Wohlfahrtsverbände, Vereine und andere gemeinnützige Träger: Name, Kurzbeschreibung, Telefon, E-Mail, Website und Anschrift. Einrichtungen verweisen auf ihren Träger, sodass sich Angebote nach Träger gruppieren lassen."@de;
+    dct:title "Soziale Hilfsangebote: Träger"@de, "Social support services: providers"@en;
+    dct:description "Trägerorganisationen sozialer Einrichtungen, etwa Wohlfahrtsverbände, Vereine und andere gemeinnützige Träger: Name, Kurzbeschreibung, Telefon, E-Mail, Website und Anschrift. Einrichtungen verweisen auf ihren Träger, sodass sich Angebote nach Träger gruppieren lassen."@de, "Organisations running social facilities, such as welfare associations, registered associations and other non-profit providers: name, short description, phone, email, website and address. Facilities link to their provider, so services can be grouped by provider."@en;
     dct:publisher <https://civic-data.de/#organization>;
     dcat:contactPoint :contact;
     dcat:theme theme:GOVE;
