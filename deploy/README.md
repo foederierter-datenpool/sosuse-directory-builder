@@ -1,10 +1,9 @@
-# First pipeline run on Coolify
+# Pipeline runner on Coolify
 
 This is a tools container with Node 24, Java 21 and Git. It stays running so you
 can start the pipeline from Coolify's Terminal or Scheduled Tasks. The checkout, dependencies, raw
 data, lifted RDF and registry persist in the `pipeline-workspace` volume mounted
 at `/workspace`. No domain or public port is needed.
-The webapp workflow currently uses Node 20; the runner uses Node 24.
 
 ## 1. Create a GitHub token
 
@@ -26,7 +25,6 @@ file or Docker build argument. [GitHub token documentation](https://docs.github.
 
 ## 2. Deploy the runner
 
-First commit and push these runner changes to `main`, so Coolify can fetch them.
 In Coolify:
 
 1. Create a project/environment, then **New Resource → Public Repository**.
@@ -96,9 +94,8 @@ Alternatively, fill the instance's `registry/geocache.json` locally, transfer
 that cache to the runner checkout, and set `PIPELINE_GEOCODE_CACHE_ONLY=true`.
 Cache-only mode makes no health probes and ignores retry-misses. Any new
 complete address will fail instead of making a network request, so leave this
-mode off for recurring harvests that can introduce new addresses. The
-installed core must include these options; after publishing/upgrading core,
-run `npm install` in the persistent checkout as described below.
+mode off for recurring harvests that can introduce new addresses. After
+upgrading core, run `npm install` in the persistent checkout as described below.
 
 ## 3. Clone and run
 
@@ -119,8 +116,8 @@ cd /workspace/sosuse-directory-builder
 npm run publish:pages
 ```
 
-For this terminal test, keep Terminal open until the command finishes;
-use a Scheduled Task below for long runs.
+Keep Terminal open until the command finishes; use a Scheduled Task below
+for long runs.
 The image supplies Git author name/email. The publisher reads the token at runtime;
 ordinary Git commands otherwise retain their normal authentication behavior.
 
@@ -143,7 +140,7 @@ Keep `pipeline-data` out of this working checkout.
 
 ## 4. Long runs
 
-After the initial test, open **Configuration → Scheduled Tasks → Add** and select
+Open **Configuration → Scheduled Tasks → Add** and select
 the `pipeline` container. Use this command (without `docker exec`):
 
 ```sh
@@ -157,5 +154,6 @@ and result. The browser terminal can close; the container must remain running.
 Runs exceeding 10 hours need a different execution mechanism.
 [Coolify Scheduled Tasks](https://coolify.io/docs/applications/operations/scheduled-tasks).
 
-For handover, consider replacing the personal token with a repository write deploy
-key; this first test keeps token authentication.
+The runner authenticates with a token that belongs to one GitHub account and
+expires. For long-term operation, agree on a credential that belongs to the
+repository or organisation instead of a person.

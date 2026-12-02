@@ -27,8 +27,8 @@ Local execution imports the pipeline files into `data/.fuseki/`. Docker builds d
 `SNAPSHOT_URL` from Compose. Both run the same `directory-fuseki.jar` launcher and use the
 same graph selection.
 
-First push directory-api, wait for **Build API image**, and make its GitHub container
-package **Public**. Push this sosuse configuration too.
+The deployment needs the published `directory-api` image (its **Build API image**
+workflow), with the GitHub container package set to **Public**.
 
 In Coolify, create a separate resource from this sosuse repository:
 
@@ -57,10 +57,8 @@ Public URLs omit the internal target ports. The current deployment is
 - [Turtle download](https://sosuse.correlaid.org/directory.ttl)
 - [SPARQL ASK query](https://sosuse.correlaid.org/directory/sparql?query=ASK%7B%7D)
 
-Publish the updated `directory-api` image, push this Compose configuration, reload
-Compose and rebuild the existing resource. GraphQL shares the `api` service on port
-8080; no extra container or domain entry is needed. If you configured the previous
-Node service, remove its `/graphql` domain entry so requests reach `api` instead.
+GraphQL shares the `api` service on port 8080; no extra container or domain
+entry is needed.
 Open `/graphiql` for schema documentation and a query editor; queries go to `/graphql`:
 
 ```graphql
@@ -82,9 +80,8 @@ and competing values.
 New published `.ttl` files are included automatically on the next build. Raw and
 lifted files remain excluded by the publication script.
 
-The new REST collections use the published target schemas: `traegerSchema`,
-`einrichtungSchema`, `angebotSchema`, and `adresseSchema`. After publishing the new
-directory-api image and this Compose configuration, reload Compose and redeploy.
+The REST collections use the published target schemas: `traegerSchema`,
+`einrichtungSchema`, `angebotSchema`, and `adresseSchema`.
 Try `/collections`, then `/collections/einrichtungSchema/items?limit=10` in Swagger.
 Follow returned `href`, relationship and `next` links for details and further pages.
 Fields, multiple values and RDF identities follow the generic
