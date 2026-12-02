@@ -33,7 +33,7 @@
 # The Civic Data Lab, under the same IRI as in its other datasets (e.g. the
 # Förderdatenbank on fdb.cdl.correlaid.org), so catalogues merging both see one agent.
 <https://civic-data.de/#organization> a foaf:Agent ;
-    foaf:name "Civic Data Lab"@de ;
+    foaf:name "Civic Data Lab" ;
     owl:sameAs <http://www.wikidata.org/entity/Q136186131> .
     # For delivery to GovData, add the contributor ID they assign:
     # dcatde:contributorID <http://dcat-ap.de/def/contributors/yourorganisation> .
@@ -60,11 +60,17 @@
                     "Organisations running social facilities, such as welfare associations, registered associations and other non-profit providers: name, short description, phone, email, website and address. Facilities link to their provider, so services can be grouped by provider."@en ;
     dct:publisher   <https://civic-data.de/#organization> ;
     dcat:contactPoint <https://civic-data.de/id/contact> ;
+    dct:language    <http://publications.europa.eu/resource/authority/language/DEU> ;
+    dct:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ;
+    # The same licence as the distribution.
+    dct:license     <http://dcat-ap.de/def/licenses/dl-by-de/2.0> ;
     # From the EU data theme authority: http://publications.europa.eu/resource/authority/data-theme
     dcat:theme      theme:GOVE ;
-    dcat:keyword    "Träger"@de, "Wohlfahrtsverband"@de, "Freie Wohlfahrtspflege"@de, "Soziale Arbeit"@de ;
-    # How often the pipeline runs, from the EU frequency authority.
-    dct:accrualPeriodicity freq:UNKNOWN ;
+    dcat:keyword    "Träger"@de, "Wohlfahrtsverband"@de, "Freie Wohlfahrtspflege"@de, "Soziale Arbeit"@de,
+                    "providers"@en, "welfare association"@en, "non-statutory welfare"@en, "social work"@en ;
+    # How often the pipeline runs, from the EU frequency authority. It is
+    # rerun by hand, not on a schedule.
+    dct:accrualPeriodicity freq:IRREG ;
     # The smallest administrative level the entities are located at, if any:
     # http://dcat-ap.de/def/politicalGeocoding/Level/
     # dcatde:politicalGeocodingLevelURI pgl:municipality ;
@@ -76,11 +82,17 @@
                     "Counselling centres and other social support facilities: name, description, catchment area, contact details, opening hours, target groups, accessibility information, category, services offered, provider and address. The core of the directory, for example to find help nearby."@en ;
     dct:publisher   <https://civic-data.de/#organization> ;
     dcat:contactPoint <https://civic-data.de/id/contact> ;
+    dct:language    <http://publications.europa.eu/resource/authority/language/DEU> ;
+    dct:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ;
+    # The same licence as the distribution.
+    dct:license     <http://dcat-ap.de/def/licenses/dl-by-de/2.0> ;
     # From the EU data theme authority: http://publications.europa.eu/resource/authority/data-theme
     dcat:theme      theme:GOVE ;
-    dcat:keyword    "Beratungsstelle"@de, "Soziale Einrichtung"@de, "Hilfsangebote"@de, "Barrierefreiheit"@de ;
-    # How often the pipeline runs, from the EU frequency authority.
-    dct:accrualPeriodicity freq:UNKNOWN ;
+    dcat:keyword    "Beratungsstelle"@de, "Soziale Einrichtung"@de, "Hilfsangebote"@de, "Barrierefreiheit"@de,
+                    "counselling centre"@en, "social facility"@en, "support services"@en, "accessibility"@en ;
+    # How often the pipeline runs, from the EU frequency authority. It is
+    # rerun by hand, not on a schedule.
+    dct:accrualPeriodicity freq:IRREG ;
     # The smallest administrative level the entities are located at, if any:
     # http://dcat-ap.de/def/politicalGeocoding/Level/
     # dcatde:politicalGeocodingLevelURI pgl:municipality ;
@@ -92,11 +104,17 @@
                     "Individual support and counselling services: name, category and BAGFW code, target group, catchment area, languages, whether the service is free of charge, opening hours and the offering facility. For finding a specific kind of help, such as addiction or debt counselling."@en ;
     dct:publisher   <https://civic-data.de/#organization> ;
     dcat:contactPoint <https://civic-data.de/id/contact> ;
+    dct:language    <http://publications.europa.eu/resource/authority/language/DEU> ;
+    dct:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ;
+    # The same licence as the distribution.
+    dct:license     <http://dcat-ap.de/def/licenses/dl-by-de/2.0> ;
     # From the EU data theme authority: http://publications.europa.eu/resource/authority/data-theme
     dcat:theme      theme:GOVE ;
-    dcat:keyword    "Beratung"@de, "Hilfsangebote"@de, "BAGFW"@de, "Suchthilfe"@de, "Schuldnerberatung"@de ;
-    # How often the pipeline runs, from the EU frequency authority.
-    dct:accrualPeriodicity freq:UNKNOWN ;
+    dcat:keyword    "Beratung"@de, "Hilfsangebote"@de, "BAGFW"@de, "Suchthilfe"@de, "Schuldnerberatung"@de,
+                    "counselling"@en, "support services"@en, "BAGFW"@en, "addiction support"@en, "debt counselling"@en ;
+    # How often the pipeline runs, from the EU frequency authority. It is
+    # rerun by hand, not on a schedule.
+    dct:accrualPeriodicity freq:IRREG ;
     # The smallest administrative level the entities are located at, if any:
     # http://dcat-ap.de/def/politicalGeocoding/Level/
     # dcatde:politicalGeocodingLevelURI pgl:municipality ;
@@ -108,11 +126,17 @@
                     "Addresses with street, postcode, town, country and coordinates, referenced by providers and facilities. Identical addresses from different sources are merged into one. For maps and spatial analysis, such as services per region."@en ;
     dct:publisher   <https://civic-data.de/#organization> ;
     dcat:contactPoint <https://civic-data.de/id/contact> ;
+    dct:language    <http://publications.europa.eu/resource/authority/language/DEU> ;
+    dct:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ;
+    # The same licence as the distribution.
+    dct:license     <http://dcat-ap.de/def/licenses/dl-by-de/2.0> ;
     # From the EU data theme authority: http://publications.europa.eu/resource/authority/data-theme
     dcat:theme      theme:GOVE ;
-    dcat:keyword    "Adressen"@de, "Geokoordinaten"@de, "Standorte"@de ;
-    # How often the pipeline runs, from the EU frequency authority.
-    dct:accrualPeriodicity freq:UNKNOWN ;
+    dcat:keyword    "Adressen"@de, "Geokoordinaten"@de, "Standorte"@de,
+                    "addresses"@en, "geographic coordinates"@en, "locations"@en ;
+    # How often the pipeline runs, from the EU frequency authority. It is
+    # rerun by hand, not on a schedule.
+    dct:accrualPeriodicity freq:IRREG ;
     # The smallest administrative level the entities are located at, if any:
     # http://dcat-ap.de/def/politicalGeocoding/Level/
     # dcatde:politicalGeocodingLevelURI pgl:municipality ;
@@ -121,6 +145,9 @@
 # Stamped onto the distribution the publish step derives (its accessURL is
 # directory.ttl under :federation :baseUrl, which the webapp serves verbatim).
 :distributionDefaults a :DistributionTemplate ;
+    dct:title       "Verzeichnis sozialer Hilfsangebote als RDF (Turtle)"@de,
+                    "Directory of social support services as RDF (Turtle)"@en ;
+    dct:format <http://publications.europa.eu/resource/authority/file-type/RDF_TURTLE> ;
     # Datenlizenz Deutschland – Namensnennung – Version 2.0.
     dct:license <http://dcat-ap.de/def/licenses/dl-by-de/2.0> ;
     # Required by dl-by-de: who to credit. Names every upstream source in
