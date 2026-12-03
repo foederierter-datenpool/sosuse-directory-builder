@@ -13,7 +13,10 @@
 @prefix adms: <http://www.w3.org/ns/adms#>.
 @prefix owl: <http://www.w3.org/2002/07/owl#>.
 
+<http://dcat-ap.de/def/licenses/dl-by-de/2.0> a dct:LicenseDocument;
+    dct:type <http://purl.org/adms/licencetype/Attribution>.
 <https://civic-data.de/#organization> a foaf:Agent;
+    dct:type <http://purl.org/adms/publishertype/NonProfitOrganisation>;
     foaf:name "Civic Data Lab";
     owl:sameAs <http://www.wikidata.org/entity/Q136186131>.
 <https://civic-data.de/id/contact> a vcard:Kind, vcard:Organization;
@@ -25,14 +28,16 @@
     dct:description "Anschriften mit Straße, Postleitzahl, Ort, Land und Geokoordinaten, auf die Träger und Einrichtungen verweisen. Gleiche Anschriften aus verschiedenen Quellen sind zu einer Adresse zusammengeführt. Für Karten und räumliche Auswertungen, etwa Angebote je Region."@de, "Addresses with street, postcode, town, country and coordinates, referenced by providers and facilities. Identical addresses from different sources are merged into one. For maps and spatial analysis, such as services per region."@en;
     dct:publisher <https://civic-data.de/#organization>;
     dct:language <http://publications.europa.eu/resource/authority/language/DEU>;
+    dct:license <http://dcat-ap.de/def/licenses/dl-by-de/2.0>;
+    dct:spatial <http://publications.europa.eu/resource/authority/country/DEU>;
     dcat:contactPoint <https://civic-data.de/id/contact>;
     dct:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC>;
-    dct:license <http://dcat-ap.de/def/licenses/dl-by-de/2.0>;
     dcat:theme theme:GOVE;
     dcat:keyword "Adressen"@de, "Geokoordinaten"@de, "Standorte"@de, "addresses"@en, "geographic coordinates"@en, "locations"@en;
     dct:accrualPeriodicity freq:IRREG;
+    dct:temporal :adresseDataset-temporal;
     dcatap:availability <http://publications.europa.eu/resource/authority/planned-availability/EXPERIMENTAL>;
-    dct:modified "2026-12-02T16:23:18.202Z"^^xsd:dateTime;
+    dct:modified "2026-12-03T19:37:26.616Z"^^xsd:dateTime;
     dcat:distribution <https://foederierter-datenpool.github.io/sosuse-directory-builder/data/directory.ttl>;
     dcat:landingPage <https://foederierter-datenpool.github.io/sosuse-directory-builder/#/download>;
     dcatde:qualityProcessURI <https://foederierter-datenpool.github.io/sosuse-directory-builder/#/pipeline>;
@@ -40,19 +45,23 @@
     dct:provenance :adresseDataset-provenance.
 :adresseDataset-provenance a dct:ProvenanceStatement;
     rdfs:label "Merged from Caritas, Sozialplattform, Deutsche Hauptstelle für Suchtfragen (DHS), Arbeiterwohlfahrt (AWO), Schuldnerberatung (Destatis) by this directory's pipeline."@en.
+:adresseDataset-temporal a dct:PeriodOfTime;
+    dcat:startDate "2026-05-01"^^xsd:date.
 :angebotDataset a dcat:Dataset;
     dct:title "Soziale Hilfsangebote: Angebote"@de, "Social support services: services"@en;
     dct:description "Einzelne Hilfs- und Beratungsangebote: Bezeichnung, Kategorie und BAGFW-Code, Zielgruppe, Einzugsgebiet, Sprachen, ob das Angebot kostenlos ist, Öffnungszeiten und die anbietende Stelle. Für die Suche nach einer bestimmten Art von Hilfe, etwa Sucht- oder Schuldnerberatung."@de, "Individual support and counselling services: name, category and BAGFW code, target group, catchment area, languages, whether the service is free of charge, opening hours and the offering facility. For finding a specific kind of help, such as addiction or debt counselling."@en;
     dct:publisher <https://civic-data.de/#organization>;
     dct:language <http://publications.europa.eu/resource/authority/language/DEU>;
+    dct:license <http://dcat-ap.de/def/licenses/dl-by-de/2.0>;
+    dct:spatial <http://publications.europa.eu/resource/authority/country/DEU>;
     dcat:contactPoint <https://civic-data.de/id/contact>;
     dct:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC>;
-    dct:license <http://dcat-ap.de/def/licenses/dl-by-de/2.0>;
     dcat:theme theme:GOVE;
     dcat:keyword "Hilfsangebote"@de, "support services"@en, "Beratung"@de, "BAGFW"@de, "Suchthilfe"@de, "Schuldnerberatung"@de, "counselling"@en, "BAGFW"@en, "addiction support"@en, "debt counselling"@en;
     dct:accrualPeriodicity freq:IRREG;
+    dct:temporal :angebotDataset-temporal;
     dcatap:availability <http://publications.europa.eu/resource/authority/planned-availability/EXPERIMENTAL>;
-    dct:modified "2026-12-02T16:23:18.202Z"^^xsd:dateTime;
+    dct:modified "2026-12-03T19:37:26.616Z"^^xsd:dateTime;
     dcat:distribution <https://foederierter-datenpool.github.io/sosuse-directory-builder/data/directory.ttl>;
     dcat:landingPage <https://foederierter-datenpool.github.io/sosuse-directory-builder/#/download>;
     dcatde:qualityProcessURI <https://foederierter-datenpool.github.io/sosuse-directory-builder/#/pipeline>;
@@ -60,6 +69,8 @@
     dct:provenance :angebotDataset-provenance.
 :angebotDataset-provenance a dct:ProvenanceStatement;
     rdfs:label "Merged from Sozialplattform, Arbeiterwohlfahrt (AWO) by this directory's pipeline."@en.
+:angebotDataset-temporal a dct:PeriodOfTime;
+    dcat:startDate "2026-05-01"^^xsd:date.
 :catalog a dcat:Catalog;
     dct:title "Föderiertes Verzeichnis sozialer Hilfsangebote in Deutschland"@de, "Federated directory of social support services in Germany"@en;
     foaf:homepage <https://foederierter-datenpool.github.io/sosuse-directory-builder/>;
@@ -67,21 +78,26 @@
     dct:publisher <https://civic-data.de/#organization>;
     dct:language <http://publications.europa.eu/resource/authority/language/DEU>;
     dcat:themeTaxonomy <http://publications.europa.eu/resource/authority/data-theme>;
-    dct:modified "2026-12-02T16:23:18.202Z"^^xsd:dateTime;
+    dct:issued "2026-05-01"^^xsd:date;
+    dct:license <http://dcat-ap.de/def/licenses/dl-by-de/2.0>;
+    dct:spatial <http://publications.europa.eu/resource/authority/country/DEU>;
+    dct:modified "2026-12-03T19:37:26.616Z"^^xsd:dateTime;
     dcat:dataset :traegerDataset, :einrichtungDataset, :angebotDataset, :adresseDataset.
 :einrichtungDataset a dcat:Dataset;
     dct:title "Soziale Hilfsangebote: Einrichtungen"@de, "Social support services: facilities"@en;
     dct:description "Beratungsstellen und andere Einrichtungen sozialer Hilfe: Name, Beschreibung, Einzugsgebiet, Kontaktdaten, Öffnungszeiten, Zielgruppen, Angaben zur Barrierefreiheit, Kategorie, angebotene Leistungen, Träger und Anschrift. Kern des Verzeichnisses, etwa für die Suche nach Hilfe in der Nähe."@de, "Counselling centres and other social support facilities: name, description, catchment area, contact details, opening hours, target groups, accessibility information, category, services offered, provider and address. The core of the directory, for example to find help nearby."@en;
     dct:publisher <https://civic-data.de/#organization>;
     dct:language <http://publications.europa.eu/resource/authority/language/DEU>;
+    dct:license <http://dcat-ap.de/def/licenses/dl-by-de/2.0>;
+    dct:spatial <http://publications.europa.eu/resource/authority/country/DEU>;
     dcat:contactPoint <https://civic-data.de/id/contact>;
     dct:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC>;
-    dct:license <http://dcat-ap.de/def/licenses/dl-by-de/2.0>;
     dcat:theme theme:GOVE;
     dcat:keyword "Beratungsstelle"@de, "Soziale Einrichtung"@de, "Hilfsangebote"@de, "Barrierefreiheit"@de, "counselling centre"@en, "social facility"@en, "support services"@en, "accessibility"@en;
     dct:accrualPeriodicity freq:IRREG;
+    dct:temporal :einrichtungDataset-temporal;
     dcatap:availability <http://publications.europa.eu/resource/authority/planned-availability/EXPERIMENTAL>;
-    dct:modified "2026-12-02T16:23:18.202Z"^^xsd:dateTime;
+    dct:modified "2026-12-03T19:37:26.616Z"^^xsd:dateTime;
     dcat:distribution <https://foederierter-datenpool.github.io/sosuse-directory-builder/data/directory.ttl>;
     dcat:landingPage <https://foederierter-datenpool.github.io/sosuse-directory-builder/#/download>;
     dcatde:qualityProcessURI <https://foederierter-datenpool.github.io/sosuse-directory-builder/#/pipeline>;
@@ -89,19 +105,23 @@
     dct:provenance :einrichtungDataset-provenance.
 :einrichtungDataset-provenance a dct:ProvenanceStatement;
     rdfs:label "Merged from Caritas, Sozialplattform, Deutsche Hauptstelle für Suchtfragen (DHS), Arbeiterwohlfahrt (AWO), Schuldnerberatung (Destatis) by this directory's pipeline."@en.
+:einrichtungDataset-temporal a dct:PeriodOfTime;
+    dcat:startDate "2026-05-01"^^xsd:date.
 :traegerDataset a dcat:Dataset;
     dct:title "Soziale Hilfsangebote: Träger"@de, "Social support services: providers"@en;
     dct:description "Trägerorganisationen sozialer Einrichtungen, etwa Wohlfahrtsverbände, Vereine und andere gemeinnützige Träger: Name, Kurzbeschreibung, Telefon, E-Mail, Website und Anschrift. Einrichtungen verweisen auf ihren Träger, sodass sich Angebote nach Träger gruppieren lassen."@de, "Organisations running social facilities, such as welfare associations, registered associations and other non-profit providers: name, short description, phone, email, website and address. Facilities link to their provider, so services can be grouped by provider."@en;
     dct:publisher <https://civic-data.de/#organization>;
     dct:language <http://publications.europa.eu/resource/authority/language/DEU>;
+    dct:license <http://dcat-ap.de/def/licenses/dl-by-de/2.0>;
+    dct:spatial <http://publications.europa.eu/resource/authority/country/DEU>;
     dcat:contactPoint <https://civic-data.de/id/contact>;
     dct:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC>;
-    dct:license <http://dcat-ap.de/def/licenses/dl-by-de/2.0>;
     dcat:theme theme:GOVE;
     dcat:keyword "Träger"@de, "Wohlfahrtsverband"@de, "Freie Wohlfahrtspflege"@de, "Soziale Arbeit"@de, "providers"@en, "welfare association"@en, "non-statutory welfare"@en, "social work"@en;
     dct:accrualPeriodicity freq:IRREG;
+    dct:temporal :traegerDataset-temporal;
     dcatap:availability <http://publications.europa.eu/resource/authority/planned-availability/EXPERIMENTAL>;
-    dct:modified "2026-12-02T16:23:18.202Z"^^xsd:dateTime;
+    dct:modified "2026-12-03T19:37:26.616Z"^^xsd:dateTime;
     dcat:distribution <https://foederierter-datenpool.github.io/sosuse-directory-builder/data/directory.ttl>;
     dcat:landingPage <https://foederierter-datenpool.github.io/sosuse-directory-builder/#/download>;
     dcatde:qualityProcessURI <https://foederierter-datenpool.github.io/sosuse-directory-builder/#/pipeline>;
@@ -109,8 +129,11 @@
     dct:provenance :traegerDataset-provenance.
 :traegerDataset-provenance a dct:ProvenanceStatement;
     rdfs:label "Merged from Arbeiterwohlfahrt (AWO) by this directory's pipeline."@en.
+:traegerDataset-temporal a dct:PeriodOfTime;
+    dcat:startDate "2026-05-01"^^xsd:date.
 <https://foederierter-datenpool.github.io/sosuse-directory-builder/data/directory.ttl> a dcat:Distribution;
     dct:title "Verzeichnis sozialer Hilfsangebote als RDF (Turtle)"@de, "Directory of social support services as RDF (Turtle)"@en;
+    dct:description "Das gesamte Verzeichnis mit Trägern, Einrichtungen, Angeboten und Adressen als eine RDF-Datei im Format Turtle."@de, "The complete directory of providers, facilities, services and addresses as a single RDF file in Turtle format."@en;
     dct:license <http://dcat-ap.de/def/licenses/dl-by-de/2.0>;
     dcatap:availability <http://publications.europa.eu/resource/authority/planned-availability/EXPERIMENTAL>;
     dct:format <http://publications.europa.eu/resource/authority/file-type/RDF_TURTLE>;

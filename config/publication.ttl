@@ -10,6 +10,7 @@
 @prefix freq:   <http://publications.europa.eu/resource/authority/frequency/> .
 @prefix pgl:    <http://dcat-ap.de/def/politicalGeocoding/Level/> .
 @prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
 
 # DCAT-AP.de 3.0 metadata for publishing this directory. Generated from
 # federation.ttl as a first draft — hand-edited from here on, nothing
@@ -28,12 +29,24 @@
                     "Federated directory of social support and counselling services in Germany. Combines the directories of Caritas, Sozialplattform, the German Centre for Addiction Issues (DHS) and Arbeiterwohlfahrt (AWO) with the Federal Statistical Office's list of debt counselling centres, matches duplicates across sources and publishes the result as four linked datasets: providers, facilities, services and addresses. For counselling portals, municipalities, social planning and research that need a shared, machine-readable overview of support services."@en ;
     dct:publisher   <https://civic-data.de/#organization> ;
     dct:language    <http://publications.europa.eu/resource/authority/language/DEU> ;
-    dcat:themeTaxonomy <http://publications.europa.eu/resource/authority/data-theme> .
+    dcat:themeTaxonomy <http://publications.europa.eu/resource/authority/data-theme> ;
+    # First deploy that harvested the sources and published the directory's data
+    # to GitHub Pages (Deploy webapp run on 2026-05-01; earlier deploys showed
+    # only the federation config).
+    dct:issued      "2026-05-01"^^xsd:date ;
+    dct:license     <http://dcat-ap.de/def/licenses/dl-by-de/2.0> ;
+    dct:spatial     <http://publications.europa.eu/resource/authority/country/DEU> .
+
+# Datenlizenz Deutschland – Namensnennung – Version 2.0, typed with the ADMS
+# licence type vocabulary.
+<http://dcat-ap.de/def/licenses/dl-by-de/2.0> a dct:LicenseDocument ;
+    dct:type <http://purl.org/adms/licencetype/Attribution> .
 
 # The Civic Data Lab, under the same IRI as in its other datasets (e.g. the
 # Förderdatenbank on fdb.cdl.correlaid.org), so catalogues merging both see one agent.
 <https://civic-data.de/#organization> a foaf:Agent ;
     foaf:name "Civic Data Lab" ;
+    dct:type <http://purl.org/adms/publishertype/NonProfitOrganisation> ;
     owl:sameAs <http://www.wikidata.org/entity/Q136186131> .
     # For delivery to GovData, add the contributor ID they assign:
     # dcatde:contributorID <http://dcat-ap.de/def/contributors/yourorganisation> .
@@ -74,7 +87,13 @@
     # The smallest administrative level the entities are located at, if any:
     # http://dcat-ap.de/def/politicalGeocoding/Level/
     # dcatde:politicalGeocodingLevelURI pgl:municipality ;
+    dct:spatial     <http://publications.europa.eu/resource/authority/country/DEU> ;
+    # Harvested since the first data deploy; no end.
+    dct:temporal    :traegerDataset-temporal ;
     dcatap:availability <http://publications.europa.eu/resource/authority/planned-availability/EXPERIMENTAL> .
+
+:traegerDataset-temporal a dct:PeriodOfTime ;
+    dcat:startDate "2026-05-01"^^xsd:date .
 
 :einrichtungDataset a dcat:Dataset ;
     dct:title       "Soziale Hilfsangebote: Einrichtungen"@de, "Social support services: facilities"@en ;
@@ -96,7 +115,13 @@
     # The smallest administrative level the entities are located at, if any:
     # http://dcat-ap.de/def/politicalGeocoding/Level/
     # dcatde:politicalGeocodingLevelURI pgl:municipality ;
+    dct:spatial     <http://publications.europa.eu/resource/authority/country/DEU> ;
+    # Harvested since the first data deploy; no end.
+    dct:temporal    :einrichtungDataset-temporal ;
     dcatap:availability <http://publications.europa.eu/resource/authority/planned-availability/EXPERIMENTAL> .
+
+:einrichtungDataset-temporal a dct:PeriodOfTime ;
+    dcat:startDate "2026-05-01"^^xsd:date .
 
 :angebotDataset a dcat:Dataset ;
     dct:title       "Soziale Hilfsangebote: Angebote"@de, "Social support services: services"@en ;
@@ -118,7 +143,13 @@
     # The smallest administrative level the entities are located at, if any:
     # http://dcat-ap.de/def/politicalGeocoding/Level/
     # dcatde:politicalGeocodingLevelURI pgl:municipality ;
+    dct:spatial     <http://publications.europa.eu/resource/authority/country/DEU> ;
+    # Harvested since the first data deploy; no end.
+    dct:temporal    :angebotDataset-temporal ;
     dcatap:availability <http://publications.europa.eu/resource/authority/planned-availability/EXPERIMENTAL> .
+
+:angebotDataset-temporal a dct:PeriodOfTime ;
+    dcat:startDate "2026-05-01"^^xsd:date .
 
 :adresseDataset a dcat:Dataset ;
     dct:title       "Soziale Hilfsangebote: Adressen"@de, "Social support services: addresses"@en ;
@@ -140,13 +171,21 @@
     # The smallest administrative level the entities are located at, if any:
     # http://dcat-ap.de/def/politicalGeocoding/Level/
     # dcatde:politicalGeocodingLevelURI pgl:municipality ;
+    dct:spatial     <http://publications.europa.eu/resource/authority/country/DEU> ;
+    # Harvested since the first data deploy; no end.
+    dct:temporal    :adresseDataset-temporal ;
     dcatap:availability <http://publications.europa.eu/resource/authority/planned-availability/EXPERIMENTAL> .
+
+:adresseDataset-temporal a dct:PeriodOfTime ;
+    dcat:startDate "2026-05-01"^^xsd:date .
 
 # Stamped onto the distribution the publish step derives (its accessURL is
 # directory.ttl under :federation :baseUrl, which the webapp serves verbatim).
 :distributionDefaults a :DistributionTemplate ;
     dct:title       "Verzeichnis sozialer Hilfsangebote als RDF (Turtle)"@de,
                     "Directory of social support services as RDF (Turtle)"@en ;
+    dct:description "Das gesamte Verzeichnis mit Trägern, Einrichtungen, Angeboten und Adressen als eine RDF-Datei im Format Turtle."@de,
+                    "The complete directory of providers, facilities, services and addresses as a single RDF file in Turtle format."@en ;
     dct:format <http://publications.europa.eu/resource/authority/file-type/RDF_TURTLE> ;
     # Datenlizenz Deutschland – Namensnennung – Version 2.0.
     dct:license <http://dcat-ap.de/def/licenses/dl-by-de/2.0> ;
